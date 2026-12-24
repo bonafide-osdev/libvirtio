@@ -1,0 +1,6 @@
+*.o
+*.deps
+*.a
+*.so
+*.map
+boot/
