@@ -42,7 +42,7 @@ static virtio_state next_bar(virtio *v){
 		return ask(v, devmgr_cust, PCI_BARS + v->bar * 4);
 	}
 	v->step = step_irq;
-	return ask(v, devmgr_irq, 0);
+	return ask(v, devmgr_irq, DEVMGR_IRQ_MESSAGE);
 }
 
 static virtio_state next_cap(virtio *v, u32 where){
@@ -106,7 +106,7 @@ static bool map_bar(virtio *v, u32 bar){
 }
 
 static virtio_state got_irq(virtio *v, u64 irq){
-	if(irq == 0 || irq > 15){
+	if(irq == 0){
 		return fail(v, "it doesn't have an interrupt");
 	}
 	v->irq = irq;

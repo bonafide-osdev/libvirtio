@@ -16,6 +16,7 @@
 #define DEVICE_STATUS 0x14 // (8 bits)
 #define QUEUE_SELECT 0x16 // (these are 16)
 #define QUEUE_SIZE 0x18
+#define QUEUE_VECTOR 0x1A
 #define QUEUE_ENABLE 0x1C
 #define QUEUE_NOTIFY_OFF 0x1E
 #define QUEUE_DESC 0x20 // (and these are 64, which can be written in halves)

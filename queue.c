@@ -7,6 +7,7 @@
 // specification)
 
 #include "stdio.h"
+#include "sys/os.h"
 #include "extra/dma.h"
 #include "virtio/virtio.h"
 
@@ -88,6 +89,13 @@ bool virtio_queue_make(virtio *v, virtio_queue *q, u16 number, u16 size){
 		return false;
 	}
 	q->doorbell = (volatile u16 *)(v->notify + doorbell);
+	if(v->irq >= MESSAGE_IRQ){ // (it has to be told which of its messages to use)
+		write16(v->common + QUEUE_VECTOR, 0);
+		if(read16(v->common + QUEUE_VECTOR) != 0){
+			printf("VIRTIO: device %u can't use an interrupt for queue %u\n", (unsigned)v->id, number);
+			return false;
+		}
+	}
 	write16(v->common + QUEUE_ENABLE, 1);
 	return true;
 }
