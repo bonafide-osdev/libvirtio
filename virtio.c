@@ -172,6 +172,7 @@ u64 virtio_reset(virtio *v, u64 features){
 		}
 		thread_sleep(10);
 	}
+	devmgr_dev_was_reset(v->id);
 	add_status(v, STATUS_FOUND);
 	add_status(v, STATUS_DRIVER);
 	u64 has = 0;
